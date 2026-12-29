@@ -1,175 +1,95 @@
 # The Office Files
 
-A cinematic multiplayer social-deduction game for 4 to 20 colleagues, played in the browser on phones or computers. One case is included: **The Missing Master File**. A standard game takes about 10 to 11 minutes.
+## Live Demo
 
-## First-time players
+[https://the-office-files.onrender.com](https://the-office-files.onrender.com)
 
-1. Open the game link. Press **How to Play** for a 8-step tour, or skip it.
-2. Enter your name. Join with a room code, or host a new room.
-3. In the lobby press **I'm ready**.
-4. Read the case briefing, then reveal your secret role. Keep your screen to yourself.
-5. **Investigate:** tap clues to inspect them. Open **Missions** and finish all three to unlock more evidence.
-6. **Discuss:** say who you suspect and why. Open a clue and press **Attach to message** to show proof.
-7. **Vote:** pick who took the file and which player is a saboteur, then lock your vote.
-8. Read the results, then ask the host for a rematch.
+## About the Project
 
-The **How to Play** button stays at the top of every screen.
+The Office Files is a multiplayer mystery game that you play in a web browser. I built it as a social deduction game where a group works together to solve a missing file case, while some players have a secret reason to mislead the others. One person creates a room and shares its code so friends can join. Everyone gets a hidden role, and the group investigates, talks through the clues, and votes. I wanted to make a game that is easy to start with a group and gives everyone a reason to pay attention.
 
-## Create and join a room
+## How to Play
 
-**Host:** under **Host a new room**, enter your name, choose pace, rounds and maximum players, and press **Create Room**. Share the 6-character code with **Copy code** or **Copy invite link**. Press **Start game** once at least 4 players are in.
+1. Create a room and share its six-character code, or join a room with a code someone gave you.
+2. Once at least four players are in the room, the host can start the game. Players are assigned secret roles.
+3. Read the case and investigate who took the Missing Master File.
+4. Complete the three missions to help unlock more evidence. Inspect clues and compare what they say.
+5. Discuss your theories with the group. Players can share messages, attach clues, and make one formal accusation during the discussion.
+6. Vote for the person you think took the file and the player you think is a Saboteur. If the vote has a tie, the group gets one runoff.
+7. Investigators win only if the group identifies both the fictional culprit and a real Saboteur. Otherwise, the Saboteurs win.
 
-**Everyone else:** open the invite link (the code is filled in) or open the site and type the code. Enter your name and press **Join Room**. Nobody can join after the game starts; they can join after a rematch.
+## Main Features
 
-## Game rules
+- Multiplayer rooms for 4 to 20 players, with room codes and invite links
+- Four roles: Investigator, Saboteur, Senior Analyst, and Security Officer
+- Three missions: Access Code Reconstruction, Memory Recovery, and Timeline Reconstruction
+- Evidence board with clues that unlock as the team completes missions
+- Discussion chat, clue sharing, formal accusations, and emergency meetings
+- Secret ballots for the fictional culprit and the suspected Saboteur, with one runoff for ties
+- Results with player roles, scores, awards, case stats, and room win history
+- Rematches and multiple rounds in the same room
 
-### Phases
+## Tech Stack
 
-| Phase | Quick | Standard | Long | Ends early when |
-|---|---|---|---|---|
-| Case briefing | 25s | 35s | 45s | everyone continues |
-| Role reveal | 25s | 35s | 45s | everyone continues |
-| Investigation | 210s | 300s | 390s | two players call a meeting, or all players finish (15s warning) |
-| Discussion | 100s | 180s | 240s | everyone is ready to vote |
-| Vote | 45s | 60s | 75s | everyone has voted |
-| Runoff (ties only) | 25s | 30s | 30s | everyone has voted |
+- React and TypeScript for the browser app
+- Vite for local development and building the client
+- Tailwind CSS for styling
+- Framer Motion for animations
+- Lucide React for icons
+- Node.js and Express for the server and serving the built client
+- Socket.IO for live multiplayer updates
 
-The host can also end any of these phases.
+## Run Locally
 
-### Roles
+You need Node.js 22 or newer.
 
-| Role | Appears | Ability, once per round |
-|---|---|---|
-| Investigator | always | none |
-| Saboteur | 1 (4 to 6 players), 2 (7 to 12), 3 (13 to 20) | plant one anonymous note, and use one sabotage: black out the board for 20s or jam a colleague for 15s |
-| Senior Analyst | 5+ players | compare two clues to learn whether both can be true. Also privately learns one player who is not a saboteur |
-| Security Officer | 7+ players | firewall: block the next sabotage or lift an active one. Also receives security alerts |
+Install dependencies and build the app:
 
-Saboteurs know their partners and the real culprit. Planted notes are limited to two per round.
+```bash
+npm install
+npm run build
+```
 
-### The case
+Start the server:
 
-There are four story suspects, each with a wing and a card colour. The culprit changes every round. Five official records each narrow the case to two suspects, and two records that narrow it differently solve it. One record is open from the start. The others unlock when half of the investigators (rounded up) complete a mission; the last needs all three missions. Halfway through the investigation one genuine anonymous tip appears, so not every unsigned note is a lie.
+```bash
+npm start
+```
 
-### Missions
+Then open [http://localhost:3001](http://localhost:3001). The production-style local run uses one terminal: the server also serves the built client.
 
-Each player can do all three. A wrong answer locks your missions for 5 seconds. Every completion counts, whoever makes it, so progress never exposes a role.
+For development with Vite's live reload, open two terminals in the project folder. Run the server in the first one:
 
-- **Access Code Reconstruction:** build a 4-digit code from the access log. The fourth digit differs between players.
-- **Memory Recovery:** memorise five items shown for 5 seconds, then repeat the order.
-- **Timeline Reconstruction:** order five events using four rules.
+```bash
+npm run server
+```
 
-### Victory conditions
+Run the client in the second one:
 
-- **Investigators win** only if the most-chosen suspect is the culprit **and** the most-voted player is a saboteur.
-- **Saboteurs win** otherwise, including a tie that survives the runoff, or no votes.
+```bash
+npm run client
+```
 
-### Voting
+Then open [http://localhost:5173](http://localhost:5173). The development client connects to the server on port 3001.
 
-Both answers are submitted together and cannot be changed. You cannot vote for yourself. A tie on either question gets one runoff of the whole ballot, with every name available, so tied names are never shown. Ballots and vote totals are never shown. Ballots and vote totals are never shown, only the outcome. A runoff does list the tied names.
+## Project Structure
 
-### Eliminated, disconnected and inactive players
+```text
+client/
+  src/            React pages, game phases, components, and styles
+  index.html      Browser app entry page
+server/
+  src/            Express server, Socket.IO handlers, and game rules
+shared/
+  types.ts        Types shared by the client and server
+tests/            Game and browser UI tests
+package.json      Scripts and dependencies
+render.yaml       Render service configuration
+```
 
-- There is no mid-game elimination. Everyone plays until the vote ends the round.
-- A disconnected player has 15 seconds to return before they stop blocking the game and the host role moves on.
-- Reopening the page in the same tab restores your seat. If the tab was closed, use **Rejoin room** on the landing page.
-- A player who does not vote abstains.
-- Players still offline at the next round or rematch are removed.
+## Current Limitations
 
-### Scoring
-
-Win 100. Investigators: 25 per mission, and each investigator gets 50 if the team exposes a saboteur and 50 if it names the culprit, so points never reveal a ballot. Saboteurs: 50 if the player vote does not expose a saboteur. Awards (MVP, Best Detective, Best Saboteur, Perfect Deduction) are recognition only.
-
-## Features
-
-- Landing page, 8-step tutorial with previews, contextual tips and highlights for lobby, role, investigation, meeting, vote and results.
-- Case briefing, private role reveal, phase tracker, server-synced countdown.
-- Evidence board: inspect, save, compare side by side, connect, and attach to chat.
-- Three missions checked on the server, four roles with limited abilities.
-- Emergency meetings, chat, formal accusations, anonymous locked voting, runoff.
-- Results with solution, planted notes, vote totals, roles, awards, statistics, room win history and rematch.
-
-## Architecture
-
-React, TypeScript, Vite, Tailwind, Framer Motion, Lucide; Node, Express, Socket.IO. Game state is in memory.
-
-| File in `server/src` | Responsibility |
-|---|---|
-| `GameEngine` | actions, phase flow, timers |
-| `GameState` | room and player types |
-| `GamePhases` | entering a phase |
-| `GameRules` | durations, limits, scoring values, win rule |
-| `RoleManager` | role assignment and abilities |
-| `EvidenceManager` | the case, records, tips, planting, comparison |
-| `MissionManager` | mission content and validation |
-| `VotingManager` | ballots, tallies, runoff |
-| `ScoringManager` | results and awards |
-| `RoomManager` | rooms, players, host |
-| `ViewBuilder` | the private payload for each player |
-| `SocketHandlers` | transport, reconnection, rate limits |
-
-The server assigns roles, checks answers and counts votes. Each player receives only their own role, missions and ballot.
-
-## Run locally
-
-Requires Node 22 or newer.
-
-    npm install
-    npm run build
-    npm start
-
-Open http://localhost:3001. To try a full game alone, use four separate tabs.
-
-For development with live reload, run `npm run server` and `npm run client` in two terminals, then open http://localhost:5173.
-
-## Tests
-
-    npm test
-
-36 tests: engine rules with a controlled clock, and complete games with 4, 8 and 20 players over real sockets.
-
-    npm install --no-save playwright
-    npx playwright install chromium
-    npm run test:ui
-
-Plays a 4-player game in real browsers and checks each main screen at 360, 390, 768 and 1280px for overflow, small touch targets and page errors. Screenshots go to `ui-shots/`.
-
-
-### Latest results (29 December 2026, Node 22)
-
-| Check | Result |
-|---|---|
-| `npm test` | 36 passed, 0 failed |
-| `npm run test:ui` (Chromium) | no overflow, small touch target or page error found |
-| `npm run build` | succeeds, with a Vite notice that the script bundle is over 500 kB |
-
-## Deploy
-
-Use one long-running Node server. Rooms live in memory, so run exactly one instance.
-
-**Render web service**
-
-1. Push the project to GitHub and create a Web Service from it.
-2. Build command: `npm install --include=dev && npm run build`
-3. Start command: `npm start`
-4. Health check path: `/health`
-
-The same service serves the website and the sockets, so no other setting is needed. A free instance may sleep when idle, so open the link a few minutes before playing. A restart or redeploy ends all games.
-
-**Optional separate frontend on Vercel:** set `VITE_SERVER_URL` on Vercel to the Render URL, and `CLIENT_ORIGIN` on Render to the Vercel URL.
-
-## Known limitations
-
-- Game state and room history are lost when the server restarts.
-- Points and awards can hint at how a player voted, although votes are never listed.
-- A watchful player may notice that a colleague's finished mission did not raise the team count.
-- Saved clues and drawn links are personal and stay in your browser tab.
-- Players in the same room can share answers aloud.
-- Rate limits are per connection and address; this is not protection against a determined attacker.
-- Balance and timings have not been tested with real groups.
-- Tested in Chromium only, not on physical phones, Safari or Firefox.
-
-## Not complete
-
-- Only one case. The case selector lists it alone.
-- No sound, spectators or accounts.
+- Rooms, scores, and room history are stored in server memory. They are cleared when the server restarts or redeploys.
+- The game currently has one case: The Missing Master File.
+- There are no player accounts, so players join with a name and room code.
+- A room is intended to run on one server instance because its game state is stored in memory.
